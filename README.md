@@ -1,70 +1,69 @@
-# Getting Started with Create React App
+# David Fatokun’s portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+[My portfolio](https://davidfatokun.github.io/) showcases my IT and web support experience, education and software projects. It supports light and dark themes and respects reduced-motion preferences.
 
-## Available Scripts
+Built with React 19, React Router 7 and Vite 8. GitHub Pages serves static HTML for Home, About, Contact Me and the custom 404 page.
 
-In the project directory, you can run:
+## Run locally
 
-### `npm start`
+Use npm with Node.js 24 LTS or Node.js 22.13+ on the 22.x line. Run these commands in the project root.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```sh
+npm ci
+npm run dev
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Open [localhost:3000](http://localhost:3000/) and keep the terminal running. `npm start` works too. If port 3000 is busy, Vite exits. Stop the other server or run `npm run dev -- --port 3001`.
 
-### `npm test`
+## Where to edit
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Each folder in [src/components](src/components/) pairs `index.jsx` for content and behavior with `index.css` for styling and responsive layouts.
 
-### `npm run build`
+| Component                                    | What to change                                                        |
+| -------------------------------------------- | --------------------------------------------------------------------- |
+| [Home](src/components/Home/)                 | Introduction, portrait and About button                               |
+| [About](src/components/About/)               | Biography, work experience, education, projects, skills and interests |
+| [Contact](src/components/Contact/)           | Form fields, validation, reCAPTCHA and spam filtering                 |
+| [Layout](src/components/Layout/)             | Navigation, theme switch, social links, page loader and footer        |
+| [AnimatedText](src/components/AnimatedText/) | Letter and word animations, hover effects and page entrances          |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Edit shared colors, typography and buttons in [src/App.css](src/App.css). The portrait lives in [src/assets/images](src/assets/images/) and the browser tab icon is [src/assets/images/favicon.svg](src/assets/images/favicon.svg).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+To add a page, create its component folder and register it in the `pages` array in [src/App.jsx](src/App.jsx). Use a path with a trailing slash, such as `/about/`. Navigation, routing and the [static build](scripts/) all use that list. Update the navigation expectations in [tests/App.test.jsx](tests/App.test.jsx) too.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Contact form
 
-### `npm run eject`
+[FormSubmit](https://formsubmit.co/documentation) routes messages using a public ID that keeps the recipient address out of the page. The form uses hosted reCAPTCHA and a honeypot.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+The default ID is in [vite.config.js](vite.config.js), so no environment file is required. **Local submissions use the configured inbox.** To disable sending during development, add this line to `.env.development.local` in the project root and restart Vite.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```dotenv
+FORMSUBMIT_ID=
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+To override the default, set `FORMSUBMIT_ID` in `.env.local` or the build environment, then restart or rebuild. Use only the public ID from the confirmation email. Anyone can read this value in the built site.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Check changes
 
-## Learn More
+| Command             | What it does                                                                          |
+| ------------------- | ------------------------------------------------------------------------------------- |
+| `npm run lint`      | Checks the app, tests and build scripts with ESLint                                   |
+| `npm test`          | Runs the [tests](tests/) without sending email                                        |
+| `npm run build`     | Generates `dist/` and checks for exposed email addresses and missing CAPTCHA settings |
+| `npm run predeploy` | Runs lint, tests and the production build locally                                     |
+| `npm run preview`   | Serves the latest build at the URL printed in the terminal                            |
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Publish to GitHub Pages
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Use `main` for source code. Configure GitHub Pages to serve the root of `master`, where `npm run deploy` publishes `dist/`.
 
-### Code Splitting
+1. Run `npm run predeploy` and inspect the result with `npm run preview`.
+2. Review `git status` and commit the intended source files, including new component folders and any lockfile changes. Git ignores generated builds, dependencies, local environment files and editor settings.
+3. Push the source and publish the site from the project root.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+   ```sh
+   git push origin main
+   npm run deploy
+   ```
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+4. Once GitHub Pages updates, open `/about/` and `/contact/` directly. Send a test message from the published contact form and confirm it reaches the intended inbox.

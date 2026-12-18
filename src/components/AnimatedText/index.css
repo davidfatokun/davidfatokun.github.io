@@ -1,0 +1,112 @@
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  user-select: none;
+}
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.letter,
+.letter > span {
+  display: inline-block;
+}
+.letter > span,
+.eyebrow > span {
+  pointer-events: none;
+  transform-origin: center 90%;
+}
+.letter:hover {
+  color: var(--highlight);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .eyebrow .stream {
+    --start: calc(var(--loader-duration) - 100ms);
+    white-space: nowrap;
+  }
+  .description .stream {
+    --start: calc(var(--loader-duration) + 350ms);
+  }
+  .letter,
+  .stream-part {
+    display: inline-block;
+    animation: bounce-in 1s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+    animation-delay: calc(var(--start, var(--loader-duration)) + var(--step) * 100ms);
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  20% {
+    transform: scale(1.1);
+  }
+  40% {
+    transform: scale(0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  80% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Page entrances */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .bio,
+  .about .tools,
+  .contact .eyebrow,
+  .intro-links {
+    animation: fade-in 1s ease var(--loader-duration) backwards;
+  }
+  .bio > *,
+  .contact .description {
+    animation: text-pulse 1s ease calc(var(--loader-duration) + 300ms) backwards;
+  }
+  .bio > :nth-child(2) {
+    animation-delay: calc(var(--loader-duration) + 400ms);
+  }
+  .bio > :nth-child(n + 3) {
+    animation-delay: calc(var(--loader-duration) + 500ms);
+  }
+  .contact form {
+    animation: rise-in 1s ease calc(var(--loader-duration) + 400ms) backwards;
+  }
+  .contact form:focus-within,
+  .intro-links:focus-within {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes text-pulse {
+  from {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+}

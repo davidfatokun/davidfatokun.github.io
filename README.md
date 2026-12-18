@@ -55,15 +55,6 @@ To override the default, set `FORMSUBMIT_ID` in `.env.local` or the build enviro
 
 ## Publish to GitHub Pages
 
-Use `main` for source code. Configure GitHub Pages to serve the root of `master`, where `npm run deploy` publishes `dist/`.
+Push your commits to `main` with `git push origin main`. The [Publish portfolio workflow](.github/workflows/pages.yml) installs dependencies, runs lint and tests, builds the site and publishes `dist/` to GitHub Pages. If a check fails, the previous deployment stays live.
 
-1. Run `npm run predeploy` and inspect the result with `npm run preview`.
-2. Review `git status` and commit the intended source files, including new component folders and any lockfile changes. Git ignores generated builds, dependencies, local environment files and editor settings.
-3. Push the source and publish the site from the project root.
-
-   ```sh
-   git push origin main
-   npm run deploy
-   ```
-
-4. Once GitHub Pages updates, open `/about/` and `/contact/` directly. Send a test message from the published contact form and confirm it reaches the intended inbox.
+Check the [workflow runs](https://github.com/davidfatokun/davidfatokun.github.io/actions/workflows/pages.yml) for deployment status or to run the workflow manually on `main`. Keep the Pages source set to GitHub Actions. The old `master` branch is a backup.

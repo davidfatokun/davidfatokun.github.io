@@ -36,7 +36,7 @@ test('navigates between the introduction, biography and contact form', async () 
   expect(screen.getByRole('heading', { level: 1 })).toHaveAccessibleName('David Fatokun.')
   await user.click(screen.getByRole('link', { name: 'About me' }))
   expect(screen.getByRole('heading', { name: 'About me' })).toBeVisible()
-  const intro = screen.getByText(/IT and web support at KCM Canada/)
+  const intro = screen.getByText(/IT and web support at KCM Canada/i)
   expect(intro).toHaveTextContent(
     'Master of Professional Computer Science in Big Data at Simon Fraser University'
   )

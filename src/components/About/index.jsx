@@ -1,4 +1,4 @@
-import { FaCss3, FaDocker, FaGitAlt, FaHtml5, FaJava, FaReact } from 'react-icons/fa6'
+import TechCube from './TechCube'
 import { BouncyHeading } from '../AnimatedText'
 import './index.css'
 
@@ -12,14 +12,7 @@ export default function About() {
       />
       <div className="about-heading">
         <BouncyHeading>About me</BouncyHeading>
-        <div className="tools" aria-hidden="true">
-          <FaJava />
-          <FaHtml5 />
-          <FaCss3 />
-          <FaGitAlt />
-          <FaReact />
-          <FaDocker />
-        </div>
+        <TechCube />
       </div>
       <div className="bio">
         <p>

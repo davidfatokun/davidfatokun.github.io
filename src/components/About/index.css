@@ -2,14 +2,102 @@
   position: sticky;
   top: calc(var(--header-height) + 50px);
 }
+/* Keep the cube under the heading, with room for the corners to turn. */
 .tools {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: clamp(10px, 1.25vw, 20px);
-  font-size: clamp(24px, 2.35vw, 36px);
-  color: var(--accent);
+  --size: clamp(150px, min(17vw, 30vh), 216px);
+  display: grid;
+  justify-items: center;
+  width: min(100%, calc(var(--size) * 1.9));
+  perspective: 900px;
 }
+.cube-stage {
+  width: var(--size);
+  height: var(--size);
+  margin-block: calc(var(--size) * 0.29);
+  transform: rotateX(-15deg) rotateY(-23deg);
+  transform-style: preserve-3d;
+}
+.tech-cube {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 950ms cubic-bezier(0.45, 0, 0.2, 1);
+}
+.cube-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: calc(var(--size) * 0.05);
+  font-size: calc(var(--size) * 0.5);
+  backface-visibility: hidden;
+  background: linear-gradient(135deg, #fff, #dceaff);
+  border: 1px solid #a5c8f6;
+  box-shadow: inset 0 0 18px #2562b91a;
+  transform: var(--orientation) translateZ(calc(var(--size) / 2));
+}
+.cube-face:nth-child(1) {
+  --orientation: rotateY(0deg);
+}
+.cube-face:nth-child(2) {
+  --orientation: rotateY(90deg);
+}
+.cube-face:nth-child(3) {
+  --orientation: rotateY(90deg) rotateX(90deg);
+}
+.cube-face:nth-child(4) {
+  --orientation: rotateZ(-90deg) rotateY(-180deg);
+}
+.cube-face:nth-child(5) {
+  --orientation: rotateY(-90deg) rotateZ(90deg);
+}
+.cube-face:nth-child(6) {
+  --orientation: rotateX(-90deg);
+}
+
+.cube-face span {
+  color: #142344;
+  font-size: calc(var(--size) * 0.11);
+  font-weight: 700;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Keep the full list available to screen readers while the cube rotates. */
+  .tech-list {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 840px) {
+  .tools {
+    --size: clamp(116px, 28vw, 154px);
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .cube-stage {
+    display: none;
+  }
+  .tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    list-style: none;
+    padding: 0;
+  }
+  .tech-list li {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .tech-list svg {
+    color: var(--accent);
+  }
+}
+
 .bio {
   overflow-wrap: anywhere;
   color: var(--muted);

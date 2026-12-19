@@ -1,34 +1,20 @@
 import { useEffect, useState } from 'react'
 import { FaCss3, FaDocker, FaGitAlt, FaHtml5, FaJava, FaReact } from 'react-icons/fa6'
-import { SiClaude, SiJavascript, SiMysql, SiTypescript, SiZoho } from 'react-icons/si'
+import { SiClaude, SiJavascript, SiMysql, SiTypescript } from 'react-icons/si'
 import { VscAzure } from 'react-icons/vsc'
 
-// Each pair shares a face. The second logo appears on the next revolution.
-const faces = [
-  [
-    ['React', FaReact, '#087ea4'],
-    ['JavaScript', SiJavascript, '#c28b00'],
-  ],
-  [
-    ['Claude', SiClaude, '#cc5836'],
-    ['Docker', FaDocker, '#0879de'],
-  ],
-  [
-    ['TypeScript', SiTypescript, '#3178c6'],
-    ['Azure', VscAzure, '#0078d4'],
-  ],
-  [
-    ['Java', FaJava, '#cd342f'],
-    ['Git', FaGitAlt, '#e4492b'],
-  ],
-  [
-    ['Zoho CRM', SiZoho, '#087c57'],
-    ['HTML5', FaHtml5, '#e34f26'],
-  ],
-  [
-    ['MySQL', SiMysql, '#00618a'],
-    ['CSS3', FaCss3, '#1665b2'],
-  ],
+const technologies = [
+  ['React', FaReact, '#087ea4'],
+  ['Claude', SiClaude, '#cc5836'],
+  ['TypeScript', SiTypescript, '#3178c6'],
+  ['Java', FaJava, '#cd342f'],
+  ['MySQL', SiMysql, '#00618a'],
+  ['JavaScript', SiJavascript, '#c28b00'],
+  ['Docker', FaDocker, '#0879de'],
+  ['Azure', VscAzure, '#0078d4'],
+  ['Git', FaGitAlt, '#e4492b'],
+  ['HTML5', FaHtml5, '#e34f26'],
+  ['CSS3', FaCss3, '#1665b2'],
 ]
 
 // Alternate left and downward quarter turns. Interpolate the whole pose so
@@ -61,7 +47,7 @@ export default function TechCube() {
     function syncMotion() {
       clearInterval(timer)
       if (!motion.matches) {
-        timer = setInterval(() => setTurn((t) => (t + 1) % 12), 2600)
+        timer = setInterval(() => setTurn((t) => t + 1), 2600)
       }
     }
     syncMotion()
@@ -78,10 +64,12 @@ export default function TechCube() {
     <div className="tools">
       <div className="cube-stage" aria-hidden="true">
         <div className="tech-cube" style={{ transform: rotations[front] }}>
-          {faces.map((pair, side) => {
-            // Switch logos halfway between appearances, when this face is at the back.
-            const distance = (turn - side + 12) % 12
-            const [label, Icon, color] = pair[distance >= 3 && distance < 9 ? 1 : 0]
+          {rotations.map((_, side) => {
+            // Map two previous and three upcoming logos around the front.
+            // Only the rear face changes as the cube turns.
+            const offset = ((side - front + 6 + 2) % 6) - 2
+            const index = (turn + offset + technologies.length) % technologies.length
+            const [label, Icon, color] = technologies[index]
             return (
               <div key={side} className="cube-face" style={{ color }}>
                 <Icon />
@@ -92,7 +80,7 @@ export default function TechCube() {
         </div>
       </div>
       <ul className="tech-list" aria-label="IT technologies">
-        {faces.flat().map(([label, Icon]) => (
+        {technologies.map(([label, Icon]) => (
           <li key={label}>
             <Icon aria-hidden="true" />
             {label}

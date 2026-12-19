@@ -4,14 +4,14 @@ import TechCube from '../src/components/About/TechCube'
 
 afterEach(() => vi.useRealTimers())
 
-test('cycles through twelve technologies by changing only the rear face', () => {
+test('cycles through eleven technologies by changing only the rear face', () => {
   vi.useFakeTimers()
   render(<TechCube />)
   expect(screen.queryByRole('button')).toBeNull()
   const logos = () =>
     Array.from(document.querySelectorAll('.cube-face span'), (el) => el.textContent)
   const seen = new Set()
-  for (let turn = 1; turn <= 12; turn++) {
+  for (let turn = 1; turn <= 11; turn++) {
     const before = logos()
     act(() => vi.advanceTimersByTime(2599))
     expect(logos()).toEqual(before)
@@ -21,8 +21,10 @@ test('cycles through twelve technologies by changing only the rear face', () => 
     expect(after.filter((logo, i) => logo !== before[i])).toEqual([after[(turn + 3) % 6]])
     seen.add(after[turn % 6])
   }
-  expect(seen.size).toBe(12)
-  expect([...seen]).toEqual(expect.arrayContaining(['Claude', 'Zoho CRM']))
+  expect(seen.size).toBe(11)
+  expect(seen).toContain('Claude')
+  expect(seen).not.toContain('Zoho CRM')
+  expect(logos()[11 % 6]).toBe('React')
 })
 
 test('turns one edge at a time, including both passes through the last face', () => {
@@ -49,6 +51,6 @@ test('keeps the technology list available without rotation for reduced motion', 
   vi.useFakeTimers()
   vi.stubGlobal('matchMedia', () => ({ matches: true }))
   render(<TechCube />)
-  expect(screen.getByRole('list', { name: 'IT technologies' }).children).toHaveLength(12)
+  expect(screen.getByRole('list', { name: 'IT technologies' }).children).toHaveLength(11)
   expect(vi.getTimerCount()).toBe(0)
 })
